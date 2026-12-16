@@ -9124,7 +9124,7 @@
 				(hide yes)
 			)
 		)
-		(property "JLCPCB Part #" "C160390 "
+		(property "JLCPCB Part #" "C160390"
 			(at 285.75 139.7 0)
 			(effects
 				(font
@@ -9912,7 +9912,7 @@
 				(hide yes)
 			)
 		)
-		(property "JLCPCB Part #" "C720477 "
+		(property "JLCPCB Part #" "C720477"
 			(at 309.88 81.28 0)
 			(effects
 				(font
@@ -23465,7 +23465,7 @@
 				(hide yes)
 			)
 		)
-		(property "Footprint" "Connector_BarrelJack:BarrelJack_Horizontal"
+		(property "Footprint" "Library:BarrelJack_DC-005-5A-2.0"
 			(at 44.45 201.676 0)
 			(effects
 				(font
