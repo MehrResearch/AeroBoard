@@ -1726,13 +1726,35 @@
 	(embedded_fonts no)
 	(model "${KIPRJMOD}/Pico.wrl"
 		(offset
+			(xyz 16.18 39.25 2.54)
+		)
+		(scale
+			(xyz 2.54 2.54 2.54)
+		)
+		(rotate
 			(xyz 0 0 0)
+		)
+	)
+	(model "${KIPRJMOD}/PinHeader_1x20_P2.54mm_Vertical.step"
+		(offset
+			(xyz -8.89 24.13 2.54)
 		)
 		(scale
 			(xyz 1 1 1)
 		)
 		(rotate
-			(xyz 0 0 0)
+			(xyz 0 180 0)
+		)
+	)
+	(model "${KIPRJMOD}/PinHeader_1x20_P2.54mm_Vertical.step"
+		(offset
+			(xyz 8.89 24.13 2.54)
+		)
+		(scale
+			(xyz 1 1 1)
+		)
+		(rotate
+			(xyz 0 180 0)
 		)
 	)
 )

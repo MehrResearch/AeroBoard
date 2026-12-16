@@ -74,7 +74,7 @@ coordIndex [
 }
 Shape {
 appearance DEF COL_Color_D05 Appearance {
-material Material { diffuseColor 1 0.749 0 }
+material Material { diffuseColor 0.687 0.637 0.135 }
 }
 geometry IndexedFaceSet {
 convex FALSE
@@ -113996,8 +113996,34 @@ Group {
 children [DEF CMP_Base Group {
 children [
 Shape {
+appearance DEF PICO_LOGO_FILL Appearance {
+material Material { diffuseColor 0.95 0.95 0.95 }
+}
+geometry IndexedFaceSet {
+solid FALSE
+coord Coordinate {
+point [
+0.25 0.17 0.0385,
+0.57 0.17 0.0385,
+0.57 0.57 0.0385,
+0.25 0.57 0.0385,
+]
+}
+coordIndex [
+0
+1
+2
+-1
+0
+2
+3
+-1
+]
+}
+}
+Shape {
 appearance DEF COL_Color_F07 Appearance {
-material Material { diffuseColor 0.298 0.6 0 }
+material Material { diffuseColor 0.217 0.236 0.172 }
 }
 geometry IndexedFaceSet {
 solid TRUE

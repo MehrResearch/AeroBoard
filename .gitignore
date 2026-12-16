@@ -29,6 +29,7 @@ fp-info-cache
 # Exported BOM files
 *.xml
 *.csv
+!tools/jlc_transformations.csv
 
 # macOS
 .DS_Store
@@ -42,3 +43,6 @@ aeroboard.step
 
 # Production files
 production/
+
+# Makefile outputs (make check, make pdf)
+build/
