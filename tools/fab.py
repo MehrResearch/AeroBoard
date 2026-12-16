@@ -67,7 +67,7 @@ def parse_sexpr(text):
                 done, current = current, stack.pop()
                 current.append(done)
             case "string":
-                current.append(re.sub(r"\\(.)", r"\1", m["string"]))
+                current.append(re.sub(r"\\(.)", lambda e: "\n" if e[1] == "n" else e[1], m["string"]))
             case "atom":
                 current.append(m["atom"])
     return current[0]

@@ -16,6 +16,7 @@ With [KiCad 10](https://www.kicad.org/)'s `kicad-cli` and [uv](https://docs.astr
 
 * `make check` runs ERC and DRC, including the schematic-to-board parity check.
 * `make fab` writes the JLCPCB production files to `production/`: a Gerber and drill zip, plus the BOM, placement (CPL) and IPC netlist. They match the [Fabrication Toolkit](https://github.com/bennymeg/Fabrication-Toolkit) plugin's output, and both read `fabrication-toolkit-options.json`.
+* `make labels` moves the silkscreen reference labels to clear spots beside their parts, keeping equivalent parts' labels on the same side. It rewrites the board, so review the result in KiCad before committing. `make check` runs the same label check, as a warning only.
 * `make pdf` exports the schematic to `build/aeroboard.pdf`.
 * `make render` regenerates `renders/pcb.png`, with the do-not-populate parts shown.
 

@@ -19,7 +19,7 @@
 - **Tight switching loops.** Each coil, its JST and its MOSFET are oriented so the drain pad faces the FET. The coil-to-drain run is a short 0.8 mm trace on the top layer. Each FET source drops straight into the GND plane through its own vias. The coil's supply pin connects solidly, with no thermal relief, to the VCC plane.
 - **High-voltage clearance.** The coil and VMA nets carry ~100 V spikes, so they are in a `Coil_HV` net class with 0.5 mm clearance.
 - **Aux (valve/motor) outputs** now sit along the top edge, beside the USB cable. Each is marked **+** (VCC, high side) and **−** (switched low side). The pin header and the terminal block now have the same pin order; in v0.4 they were mirrored.
-- **The silkscreen names the GPIO** at every connector (`VMA1 GP7`, `AUX3 GP21`, …), and every breakout-header pin is labelled. Pins the board leaves free (GP0–GP6, GP28) are underlined.
+- **The silkscreen names the GPIO** at every connector (`VMA1 GP7`, `AUX3 GP21`, …), and every breakout-header pin is labelled. Each VMA label is one line along its connector's long side. Pins the board leaves free (GP0–GP6, GP28) are underlined. Every reference label sits beside its own part, clear of pads and neighbouring labels, and the aux freewheel diodes (D13–D16), the VSYS power LED (D41, R41) and the VCC bulk capacitor (C43) are now labelled.
 - **Mounting holes** are on a 90 mm square, 5 mm in from each corner (they were on a 70 mm square).
 
 ![Outer copper layers of v0.5.0: top in red, bottom in blue, planes hidden](docs/whatsnew/v0.5.0/copper.png)

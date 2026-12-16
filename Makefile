@@ -10,13 +10,18 @@ PCB       := $(PROJECT).kicad_pcb
 BUILD     := build
 SCRIPT    := $(UV) run --script
 
+# Reference labels the placer leaves alone (U1's sits under the Pico by design)
+LABEL_KEEP := U1
+
 # Everything the 3D render reads besides the board itself
 MODELS    := Pico.wrl PinHeader_1x20_P2.54mm_Vertical.step Inductor.step
 
-.PHONY: help check erc drc fab pdf render all clean
+.PHONY: help check erc drc labels-check labels fab pdf render all clean
 
 help:
-	@echo "make check   ERC and DRC (with schematic parity); fails on any error"
+	@echo "make check   ERC and DRC (with schematic parity), fails on any error;"
+	@echo "             then a silkscreen label check, which only warns"
+	@echo "make labels  move reference labels to clear spots (rewrites the board)"
 	@echo "make fab     JLCPCB files in production/: Gerber zip, BOM, CPL, IPC netlist"
 	@echo "make pdf     schematic PDF in $(BUILD)/"
 	@echo "make render  README image renders/pcb.png (all parts, DNP included)"
@@ -25,7 +30,7 @@ help:
 
 all: check fab pdf render
 
-check: erc drc
+check: erc drc labels-check
 
 erc: | $(BUILD)
 	$(KICAD_CLI) sch erc --severity-error --exit-code-violations \
@@ -34,6 +39,12 @@ erc: | $(BUILD)
 drc: | $(BUILD)
 	$(KICAD_CLI) pcb drc --schematic-parity --refill-zones --severity-error \
 		--exit-code-violations -o $(BUILD)/drc.rpt $(PCB)
+
+labels-check:
+	$(SCRIPT) tools/labels.py check $(PCB) --keep $(LABEL_KEEP)
+
+labels:
+	$(SCRIPT) tools/labels.py place $(PCB) --keep $(LABEL_KEEP)
 
 fab:
 	$(SCRIPT) tools/fab.py --kicad-cli "$(KICAD_CLI)" $(PCB)
